@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { List, Icon } from "@raycast/api";
+import { List, Icon, ActionPanel, Action } from "@raycast/api";
 
 const API_URL = "https://cleartax.in/f/itr/tax_calculator_results/";
 const CURRENT_YEAR = new Date().getFullYear().toString();
@@ -104,18 +104,33 @@ export default function Command() {
             title="Tax Deducted"
             subtitle={`₹${formatINR(tax)}`}
             accessories={[{ tag: { value: "Annual", color: "#ff6363" } }]}
+            actions={
+              <ActionPanel>
+                <Action.CopyToClipboard content={`₹${formatINR(tax)}`} />
+              </ActionPanel>
+            }
           />
           <List.Item
             icon={Icon.BankNote}
             title="Net Income (Annual)"
             subtitle={`₹${formatINR(netIncome!)}`}
             accessories={[{ tag: { value: "Annual", color: "#36cf60" } }]}
+            actions={
+              <ActionPanel>
+                <Action.CopyToClipboard content={`₹${formatINR(netIncome!)}`} />
+              </ActionPanel>
+            }
           />
           <List.Item
             icon={Icon.Calendar}
             title="Net Income (Monthly)"
             subtitle={`₹${formatINR(monthly!)}`}
             accessories={[{ tag: { value: "Monthly", color: "#36cf60" } }]}
+            actions={
+              <ActionPanel>
+                <Action.CopyToClipboard content={`₹${formatINR(monthly!)}`} />
+              </ActionPanel>
+            }
           />
         </>
       ) : (
