@@ -1,0 +1,31 @@
+{
+  "name": "tax-calculator",
+  "title": "Tax Calculator",
+  "description": "Calculate your income tax using ClearTax",
+  "icon": "tax-icon.png",
+  "author": "kunal",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "calculate-tax",
+      "title": "Calculate Tax",
+      "subtitle": "ClearTax",
+      "description": "Calculate income tax for the current year",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.79.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.0.10",
+    "typescript": "^5.3.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint"
+  }
+}
